@@ -150,7 +150,7 @@ function render(){
  const cal=dt(day).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
  home.innerHTML=`<div class="title"><img src="mark.png" alt=""><span>Relyon Softech Ltd : Saral PayPack v21.00 [Premium] · ${org}</span><div class="push"></div>${btn('Minimise','−')}${btn('Fullscreen',svg(34))}${btn('Exit',svg(35))}</div>
  <nav>${Object.keys(menus).map(x=>btn(menus[x].length?'menu:'+x:x,x)).join('')}</nav>
- <div class="bar">${toolbar.map((x,i)=>btn(extra[x]&&x!=='Backup'?'menu:'+x:x,svg(i,colors[i])+x+(extra[x]&&x!=='Backup'?svg(16):''))).join('')}</div>
+ <div class="bar">${toolbar.map((x,i)=>btn(extra[x]&&x!=='Backup'?'menu:'+x:x,svg(i,colors[i])+x+(extra[x]&&x!=='Backup'?svg(16):''))+(x==='Backup'?btn('ESS',svg(26,'#008575')+'ESS'):'')).join('')}</div>
  <div class="desk">
  <div class="intro"><img class="logo" src="brand.png" alt="Saral PayPack Prime"><div class="push"><h1>${svg(36,'#e59800')}Good ${hour<12?'morning':hour<17?'afternoon':'evening'}, ${user}</h1>
  <div class="meta">${btn('Chat',svg(24)+'<b>Chat</b> <span>◆ No one online</span>')}<time>${cal}</time> · RELYON SOFTECH LIMITED · ${btn('Company',org)}</div></div></div>
@@ -384,6 +384,7 @@ async function act(el){
  switch(n){
  case 'switch':sessionStorage.activeOrg=id;return location.reload()
  case 'Exit':sessionStorage.removeItem('payDemo');return location.reload()
+ case 'ESS':return location.assign('https://www.relyonite.com/')
  case 'menu':{
  let r=el.getBoundingClientRect()
  menu.innerHTML=(menus[id]||extra[id]).map(x=>btn(x,x.replace('analyze:',''))).join('');menu.hidden=false

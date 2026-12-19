@@ -83,6 +83,8 @@ export default {async fetch(req,env){
  const result=await db('UPDATE companies SET revision=?,data=? WHERE id=? AND revision=? AND '+access,state.version,blob,cid,row.revision,uid,uid).run()
  requireThat(result.meta.changes,409,'Company changed. Reload to get the latest version.')
  }else requireThat(op==='load',400,'Unknown operation.')
- return json(state)
+ const online=await db('SELECT COUNT(DISTINCT uid) AS total FROM sessions WHERE expires>? AND (uid=? OR uid IN (SELECT uid FROM grants WHERE cid=?))',now,row.owner,cid).first()
+ return json({...state,connected:online.total})
  }catch(e){if(!e.status)console.error(e.name,e.message?.slice(0,100));return json({error:e.status?e.message:'Could not complete this request.'},e.status||500)}
 }}
+

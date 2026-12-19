@@ -14,17 +14,17 @@ async function api(type,id,data){
  fy=+month.slice(0,4)-(+month.slice(5)<4);active=(m.snapshot||s.employees).filter(e=>e.join.slice(0,7)<=month&&(!e.exit||e.exit.slice(0,7)>=month))
  rows=active.map(e=>compute(e,month,m));render()
 }
-const quick=['Report Writer','Salary Sheet','PF/ESI Reports','Bank Statement','Lock Month'],keys=['F2','F4','F6','F7','F8']
+const quick=['Report Writer','Salary Sheet','PF/ESI Reports','Bank Statement','Lock Month'],keys=['F3','F4','F6','F7','F8']
 const groups=[items('Summary|Employee profile|Cost centre|Attrition|Classification info'),items('Send message|General mail|Chat'),items('Last backup|Licence Info|Connected users|Search')]
 const menus={
- File:items('New Company|Company|New Month|Backup|Last backup|Exit'),'Data Setting':items('Company|Menu settings|Lock Month|Holidays'),HRM:items('HR Analytics|Employee updates|Event calendar|Chat'),
- Master:items('Employee|Employee 360°|Classification info|Cost centre|Salary structure'),
+ File:items('New Company|Company|New Month|Backup|Last backup|Exit'),'Initial Settings':items('Company|Menu settings|Lock Month|Holidays'),
+ Master:items('Employee|HR Analytics|Employee updates|Employee 360°|Classification info|Cost centre|Salary structure'),
  Attendance:items('Attendance register|Leave Tracking|Leave Summary|Holidays|Overtime Report'),
  'Pre Salary Transactions':items('Monthly Salary Rate|Advance|Loan|Insurance|Bonus|Reimbursement|Arrears|Other earnings|Incentive|Gratuity|Settlement'),
  'Salary Transactions':items('Salary Editor|Process salary|Computation Details|TDS|Pay Slip|Bank Statement|Lock Month'),
  'Import / Export':items('Import employees|Export employees|Report Writer|Backup'),
- 'Data Details':items('Employee updates|Summary|Audit Trail|Classification changes'),
- Report:items('Analyzers|Report Writer|Salary Sheet|Salary Summary FY|PF/ESI Reports|PF ECR|TDS|Overtime Report|STI comparison'),
+ 'TDS Details':items('TDS|analyze:IT Summary|analyze:TDS to Salary|analyze:e-TDS Deduction|analyze:e-TDS Return|STI comparison'),
+ Report:items('Analyzers|Summary|Audit Trail|Classification changes|Report Writer|Salary Sheet|Salary Summary FY|PF/ESI Reports|PF ECR|TDS|Overtime Report|STI comparison'),
  Tools:items('Search|Event calendar|General mail|Chat|Connected users'),
  Utility:items('Menu settings|Short keys info|Audit Trail|Backup'),
  Registration:items('Licence Info|Product codes'),Help:items("Quick Start|What's New|Short keys info"),'Contact Us':items('Contact us|Remote support'),'Quick Start':[]}
@@ -42,28 +42,37 @@ function calendar(date){
 function render(){
  let today=calendar(day),b=today.filter(x=>x.event==='Birthday').length,w=today.filter(x=>x.event==='Work anniversary').length
  let alerts=[!m.attendance&&'Attendance pending',!m.payroll&&'Salary not processed',!m.allotted&&'Leave allotment pending',!m.tds&&'TDS not processed'].filter(Boolean)
- const card=(n,color,tint,go,body)=>`<div role="button" tabindex="0" class="card" style="--c:${color};--t:${tint}" data-go="${go}"><svg class="swoop" viewBox="0 0 340 140" preserveAspectRatio="none"><path fill="${color}" opacity=".085" d="M0 42Q82 190 340 100V140H0Z"/><path fill="${color}" opacity=".22" d="M180 140C260 140 300 110 340 102V140Z"/></svg>${icon(14+n)}<section>${body}</section>${btn(go,'❯','arrow')}</div>`
- const fold=key=>btn('fold:'+key,localStorage[key]==='yes'?'⌄':'⌃','fold')
- const list=(a,i)=>a.map((x,j)=>s.hidden.includes(x)?'':btn(x,icon(i+j)+x)).join('')
- home.innerHTML=`<div class="title">${icon(1)}<span>Relyon Softech Ltd - Saral PayPack v21.00 [Premium] · ${esc(company.name)}</span><div class="push"></div>${btn('Minimise','−')}${btn('Fullscreen','⧉')}${btn('Exit','×')}</div>
+ const symbols=[" <path d=\"M5 12h14\" /> <path d=\"M12 5v14\" /> "," <path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" /> "," <rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"m9 14 2 2 4-4\" /> "," <path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\" /> <path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\" /> "," <path d=\"M12 3v18\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M3 15h18\" /> "," <path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" /> "," <rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" /> <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" /> <path d=\"M6 14h2\" /> "," <path d=\"m9 18 6-6-6-6\" /> "," <path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" /> "," <path d=\"M5 12h14\" /> <path d=\"M12 5v14\" /> "," <path d=\"M12 2v10\" /> <path d=\"M18.4 6.6a9 9 0 1 1-12.77.04\" /> "," <rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" /> <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" /> <path d=\"M6 14h2\" /> "," <circle cx=\"12\" cy=\"8\" r=\"5\" /> <path d=\"M20 21a8 8 0 0 0-16 0\" /> "," <path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" /> "," <path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /> <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" /> "," <path d=\"m18 15-6-6-6 6\" /> "," <path d=\"m6 9 6 6 6-6\" /> "," <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M7 11.207a.5.5 0 0 1 .146-.353l2-2a.5.5 0 0 1 .708 0l3.292 3.292a.5.5 0 0 0 .708 0l4.292-4.292a.5.5 0 0 1 .854.353V16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z\" /> "," <circle cx=\"12\" cy=\"8\" r=\"5\" /> <path d=\"M20 21a8 8 0 0 0-16 0\" /> "," <path d=\"M12 12h.01\" /> <path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\" /> <path d=\"M22 13a18.15 18.15 0 0 1-20 0\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" /> "," <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> "," <path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" /> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> "," <path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /> <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" /> "," <path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" /> <path d=\"M20.7 3.3 9.34 14.66\" /> "," <path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\" /> "," <path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" /> "," <circle cx=\"12\" cy=\"16\" r=\"1\" /> <rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\" /> <path d=\"M7 10V7a5 5 0 0 1 10 0v3\" /> "," <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> "," <path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" /> "," <path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" /> "," <rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" /> <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" /> <path d=\"M6 14h2\" /> "," <path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" /> "," <path d=\"M10 18v-7\" /> <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" /> <path d=\"M14 18v-7\" /> <path d=\"M18 18v-7\" /> <path d=\"M3 22h18\" /> <path d=\"M6 18v-7\" /> "," <circle cx=\"12\" cy=\"16\" r=\"1\" /> <rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\" /> <path d=\"M7 10V7a5 5 0 0 1 10 0v3\" /> "," <rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" /> "," <path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" /> "," <circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" /> "," <path d=\"M20 6 9 17l-5-5\" /> "," <circle cx=\"12\" cy=\"12\" r=\"10\" /> "," <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" /> "," <path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" /> "," <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" /> "]
+ const svg=(i,c='currentColor')=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">${symbols[i]}</svg>`
+ const colors=['#009a82','#6645d1','#009780','#058dc3','#00926c','#7340c5','#008864','#0084ad','#2358b7','#079778','#cc173d']
+ const card=(i,go,body)=>`<div class="card" tabindex="0" role="button" data-go="${go}"><div class="tile">${svg(11+i)}</div>${body}</div>`
+ const fold=k=>btn('fold:'+k,svg(localStorage[k]==='yes'?16:15),'fold')
+ const user=esc(account.username.toUpperCase()),org=esc(company.name)
+ const hour=new Date().getHours()
+ const memberCount=s.connected||1
+ const titles={'Send message':'Saral message','Licence Info':'Licence info','Connected users':'Connected users ('+memberCount+')'}
+ const link=(x,i)=>s.hidden.includes(x)?'':btn(x,svg(i,['#0089af','#6040c5','#007da0','#0093ad','#ce8421','#909090','#0088a9','#008ba6','#1554c1','#0089ae','#0087ac','#007ca7'][i-17])+(titles[x]||x))
+ const cal=dt(day).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+ home.innerHTML=`<div class="title"><img src="mark.png" alt=""><span>Relyon Softech Ltd : Saral PayPack v21.00 [Premium] · ${org}</span><div class="push"></div>${btn('Minimise','−')}${btn('Fullscreen',svg(34))}${btn('Exit',svg(35))}</div>
  <nav>${Object.keys(menus).map(x=>btn(menus[x].length?'menu:'+x:x,x)).join('')}</nav>
- <div class="bar">${toolbar.map((x,i)=>btn(extra[x]?'menu:'+x:x,icon(i+2)+x+(extra[x]?' ﹀':'')).replace(' ﹀',' ﹀')).join('')}</div>
- <div class="desk"><svg class="wave" viewBox="0 0 1672 735" preserveAspectRatio="none"><defs><linearGradient id="blue" x2=".8" y2=".4"><stop stop-color="#a9dbff" stop-opacity=".1"/><stop offset="1" stop-color="#68b6ff" stop-opacity=".54"/></linearGradient></defs>
- <path fill="url(#blue)" d="M0 133Q238 158 546 0H882Q438 249 0 133M0 611C790 840 951 602 1672 502V735H0Z"/>
- <path fill="url(#blue)" d="M0 130Q232 209 689 0H660Q421 252 0 130M0 608C310 664 590 890 1672 626V735H0M960 735C1370 701 1450 605 1672 562V640Q1570 671 1470 735Z"/></svg>
- <div class="intro"><img class="logo" src="i0.png" alt="Saral PayPack Prime"><div class="push"><h1>${icon(13)}Welcome, ${esc(account.username)}</h1><div class="meta">${btn('Chat','<b>☵ Chat</b> • No one online')}${dt(day).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}<span>${btn('Company',esc(company.name))}</span><span>${btn('Exit','Sign out')}</span></div></div></div>
+ <div class="bar">${toolbar.map((x,i)=>btn(extra[x]&&x!=='Backup'?'menu:'+x:x,svg(i,colors[i])+x+(extra[x]&&x!=='Backup'?svg(16):''))).join('')}</div>
+ <div class="desk">
+ <div class="intro"><img class="logo" src="brand.png" alt="Saral PayPack Prime"><div class="push"><h1>${svg(36,'#e59800')}Good ${hour<12?'morning':hour<17?'afternoon':'evening'}, ${user}</h1>
+ <div class="meta">${btn('Chat',svg(24)+'<b>Chat</b> <span>◆ No one online</span>')}<time>${cal}</time> · RELYON SOFTECH LIMITED · ${btn('Company',org)}</div></div></div>
  <div class="cards">
- ${card(0,'#0063ff','#bad8ff','New Month',`Pay month &nbsp; : FY ${fy}-${(fy+1)%100}<strong>${short(month)}</strong><small><b class="tick">${m.attendance?'✓':'○'}</b> Attendance &nbsp; <b class="tick">${m.payroll?'✓':'○'}</b> Payroll ${m.locked?'🔒':''}</small>`)}
- ${card(1,'#03b850','#c3f9e9','Employee',`Employees<strong>${rows.length}</strong><small>Joined ${active.filter(e=>e.join.startsWith(month)).length||''} &nbsp;·&nbsp; ${active.filter(e=>e.exit?.startsWith(month)).length} left in ${short(month).split(' ')[0]}</small>`)}
- ${card(2,'#6322e9','#e2dbff','Event calendar',`Events today<strong>${b} Birthday${b===1?'':'s'}</strong><small>${w} work anniversary  ${btn('Event calendar','Event calendar ›','link')}</small>`)}
- ${card(3,'#ff7600','#ffdcbc','Alerts & Notifications',`<h3>Alerts & Notifications &nbsp;<span class="badge">${alerts.length}</span></h3>${['Chat - no new messages',...alerts].slice(0,3).map(a=>btn(a.startsWith('Chat')?'Chat':'Alerts & Notifications','<b>▢</b>'+a,'alert')).join('')}`)}
- </div><div class="panels"><div class="panel"><div class="heading">${icon(18)}<h2>Explore</h2>${fold('explore')}</div>
- <div class="columns" ${localStorage.explore==='yes'?'hidden':''}>${groups.map((g,i)=>`<div><h3>${icon(20+i*6)}${['Employees','Messages','System'][i]}</h3>${list(g,21+i*6)}</div>`).join('')}</div></div>
- <div class="panel"><div class="heading">${icon(19)}<h2>Quick access</h2><div class="push"></div>${btn('Short keys info',undefined,'link')}${btn('Menu settings',undefined,'link')}${fold('quick')}</div>
- <div class="quick" ${localStorage.quick==='yes'?'hidden':''}>${[0,3].map(start=>'<div>'+quick.slice(start,start+3).map((x,j)=>s.hidden.includes(x)?'':btn(x,icon(38+start+j)+x+'<kbd>'+keys[start+j]+'</kbd>')).join('')+'</div>').join('')}</div></div></div>
- <footer>${['Video tutorials','Contact us',"What's new",'Remote support'].map((x,i)=>i?'<span>'+btn(x)+'</span>':btn(x)).join('')}<span>${btn('HR Analytics','<b>★ Saral HRM</b>')}</span>${btn('HR Analytics','AI-powered HR solutions')}<div class="push">Developed by Relyon Softech Ltd., Bangalore</div><span>${btn('Licence Info','🛡 Licence Expiry: 18 Dec 2027')}</span><span>9.3.0.7667</span></footer></div>
- <div class="status">${btn('Company','◩ &nbsp; '+esc(company.name)) }${btn('New Month','▣ &nbsp;'+short(month).replace(' ',''))}${btn('Audit Trail','✓ Shared database')} M:${month.slice(5)} <i>◉</i> ${esc(account.username)} · ${company.admin?"Owner":"Member"}</div>`
+ ${card(0,'New Month',`Pay month &nbsp;·&nbsp; FY ${fy}-${(fy+1)%100}<strong>${short(month)}</strong><small>${svg(m.attendance?37:38)} Attendance &nbsp;&nbsp; ${svg(m.payroll?37:38)} Payroll ${m.locked?svg(33):''}</small>`)}
+ ${card(1,'Employee',`Employees<strong>${rows.length}</strong><small>${active.filter(e=>e.join.startsWith(month)).length} joined &nbsp;·&nbsp; ${active.filter(e=>e.exit?.startsWith(month)).length} left in ${short(month).split(' ')[0]}</small>`)}
+ ${card(2,'Event calendar',`Events today<strong>${b} Birthday${b===1?'':'s'}</strong><small>${w} work ${w===1?'anniversary':'anniversaries'} ${btn('Event calendar','Event calendar '+svg(7),'link')}</small>`)}
+ ${card(3,'Alerts & Notifications',`<h3>Alerts & Notifications <span>${alerts.length}</span></h3><div class="alerts">${btn('Chat',svg(24)+'Chat - no new messages')}${alerts.map(a=>btn('Alerts & Notifications',svg(a.startsWith('Leave')?13:39,'#b67800')+a)).join('')}</div>`)}
+ </div>
+ <div class="panels"><section class="panel"><div class="heading"><h2>Explore</h2><div class="push"></div>${fold('explore')}</div>
+ <div class="columns" ${localStorage.explore==='yes'?'hidden':''}>${groups.map((g,i)=>`<div><h3>${['Employees','Messages','System'][i]}</h3>${g.map((x,j)=>link(x,[17,22,25][i]+j)).join('')}</div>`).join('')}</div></section>
+ <section class="panel"><div class="heading"><h2>Quick access</h2><div class="push"></div>${btn('Short keys info',undefined,'link')}${btn('Menu settings',undefined,'link')}${fold('quick')}</div>
+ <div class="quick" ${localStorage.quick==='yes'?'hidden':''}>${[0,3].map(start=>'<div>'+quick.slice(start,start+3).map((x,j)=>s.hidden.includes(x)?'':btn(x,svg(29+start+j,'#007aa3')+x+'<kbd>'+keys[start+j]+'</kbd>')).join('')+'</div>').join('')}</div></section></div>
+ <footer>${['Video tutorials','Contact us',"What's new",'Remote support'].map(x=>btn(x)).join('')}${btn('HR Analytics',svg(20)+'<b>Saral HRM</b> <i>· &nbsp;AI-powered HR solutions</i>','hrm')}<div class="push">Developed by Relyon Softech Ltd., Bangalore</div>${btn('Licence Info',svg(40)+'Demo licence · 9 Jan 2027','licence')}</footer></div>
+ <div class="status">${btn('Company',svg(32)+'<b>'+org+'</b>')}${btn('New Month',short(month).replace(' ','/'))}${btn('Quick Info','Quick Info','info')}${btn('Connected users','MU (Client)-'+user)}${btn('Audit Trail',svg(41)+'Server Name : '+esc(location.hostname)+' ('+org+')') }</div>`
 }
+
 
 const labels={earnedPF:'Earned PF earnings',theoryPF:'Theoretical PF earnings',id:'Ref. No.',name:'Employee',dept:'Department',basic:'Basic',rate:'Monthly rate',dob:'Birth date',join:'Joining',exit:'Leaving',employeePF:'PF enabled',higher:'Higher pension',esi:'ESI',office:'PF office',cutoff:'PF cutoff',previous:'Previous employer salary',pt:'Professional tax',ot:'Overtime ₹',otesi:'OTESI',leave:'Paid leave',unpaid:'Unpaid days',leaveDate:'Leave starts',group:'Group insurance',other:'Other earnings',settlement:'Full & final',exgratia:'Ex-gratia',pension:'Additional pension',net:'Net pay',paid:'Pay days',hra:'HRA',uan:'UAN',pf:'PF',tds:'TDS',sss:'SSS'}
 const label=k=>labels[k]||k[0].toUpperCase()+k.slice(1)
@@ -249,6 +258,7 @@ function openPage(route,replace=false){
  }
 
  case 'Menu settings':return show(n,'<p>Select shortcuts to display on the home screen.</p><form id="settings"><div class="grid">'+[...quick,...groups.flat()].map(x=>`<span><label><input type="checkbox" name="${x}" ${s.hidden.includes(x)?'':'checked'}> ${x}</label></span>`).join('')+'</div><div class="actions"><button>Save settings</button></div></form>')
+ case 'Quick Info':return show('Quick Info',metrics({'Employees':rows.length,'Joined':active.filter(e=>e.join.startsWith(month)).length,'On leave':rows.filter(e=>e.leave||e.unpaid).length,'Net pay ₹':money(sum(rows,'net'))})+actions(btn('Employee updates'),btn('Leave Summary'),btn('Event calendar'),btn('Salary Sheet'),btn('Audit Trail')))
  case 'Short keys info':return show(n,actions(...quick.map((x,i)=>btn(x,keys[i]+' · '+x)))+'<p>Ctrl + K &nbsp; Search &nbsp; · &nbsp; Esc &nbsp; Close window</p>')
  case 'Quick Start':case 'Video tutorials':return show(n,'<h3>Continue where you left off</h3>'+actions(...recent.map(x=>btn(x)))+'<h3>Run your first sample payroll</h3><p>Choose a month, review employee rates, record attendance and adjust earnings and deductions. Review the salary sheet before locking the month.</p>'+actions(...['New Month','Employee','Attendance register','Salary Editor','Salary Sheet','Lock Month','Pay Slip'].map(x=>btn(x)))+'<p>Local walkthrough · Video content was not supplied.</p>')
  case 'Search':{
@@ -278,7 +288,7 @@ async function act(el){
  case 'New Company':return createCompany()
  case 'menu':{
  let r=el.getBoundingClientRect()
- menu.innerHTML=(menus[id]||extra[id]).map(x=>btn(x)).join('');menu.hidden=false
+ menu.innerHTML=(menus[id]||extra[id]).map(x=>btn(x,x.replace('analyze:',''))).join('');menu.hidden=false
  menu.style.top=r.bottom+'px';menu.style.left=Math.max(0,Math.min(innerWidth-menu.offsetWidth-8,r.left))+'px';break}
  case 'fold':localStorage[id]=localStorage[id]==='yes'?'no':'yes';render();break
  case 'Exit':return signOut()
@@ -384,6 +394,7 @@ async function choose(id){sessionStorage.payCompany=id;location.reload()}
 
 async function signOut(){await request('logout');sessionStorage.removeItem('payCompany');location.reload()}
 boot().catch(e=>notify(e.message))
+
 
 
 

@@ -298,6 +298,10 @@ function slip(e){
  $('[data-go="fill"]').onclick=ev=>{ev.stopPropagation();fill()};fill()
 }
 function openPage(route,replace=false){
+ if(route.toLowerCase()==="what's new"){
+  window.open('release-notes-v21.pdf','_blank','noopener,noreferrer')
+  return
+ }
  let [n,id]=route.split(':')
  if(dlg.open&&!replace)historyStack.push(screen)
  if(!dlg.open)historyStack=[]
@@ -367,7 +371,7 @@ function openPage(route,replace=false){
  case 'New Company':return show('New Company · Browser demo','<form id="newLocal" class="actions"><input name="name" required minlength="2" maxlength="65" placeholder="Company name"><input name="month" type="month" required value="'+month+'"><button>Create company</button></form><p>Saved only in this browser.</p>')
  case 'Licence Info':case 'Connected users':case 'Contact us':case 'Remote support':return show(n,'<h3>' +esc(company.name)+'</h3><p>Premium v21.00 · FY '+fy+' · '+(fy===2027?'8530':fy===2026?'8310':'Demo')+'</p><p>ADMIN · 1 local session · IndexedDB</p><p class="note">Demonstration company. Licence details are illustrative. Vendor registration, remote support and live chat services are disconnected.</p>'+actions(btn('Product codes'),btn('Chat'),btn('General mail')))
  case 'Product codes':return show(n,table(items('Premium|Professional|Standard|Special (CA)|Corporate|SecuFam Premium|SecuFam Standard|SecuFam Corporate|Saral e-PFESI|Saral ESS').map((name,i)=>({category:name,'FY 2026–27':[8310,8320,8330,8370,8390,8400,8420,8450,8490,8520][i]+'','FY 2027–28':[8530,8540,8550,8560,8570,8580,8590,8600,8650,8660][i]+''})),['category','FY 2026–27','FY 2027–28']))
- case "What's new":case "What's New":return show('What’s new · v21.00','<p>18 December 2026 · Interactive payroll dashboards, classification history, bilingual payslips and period comparisons.</p>'+actions(btn('Analyzers'),btn('Employee 360°'),btn('Pay Slip'),btn('Product codes'),btn('PF ECR')))
+
  case 'Last backup':return show(n,'<p>Last backup requested · '+esc(s.backup||'Never')+'</p>'+actions(btn('Backup','Download JSON backup')))
  case 'Exit':case 'Minimise':return show(company.name,'<p>Local changes are saved. Close this browser tab to leave the workspace.</p>'+actions(btn('close','Resume')))
  case 'Leave Tracking':return report('Attendance register')

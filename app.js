@@ -138,7 +138,7 @@ function render(){
  const card=(n,color,tint,go,body)=>`<div role="button" tabindex="0" class="card" style="--c:${color};--t:${tint}" data-go="${go}"><svg class="swoop" viewBox="0 0 340 140" preserveAspectRatio="none"><path fill="${color}" opacity=".085" d="M0 42Q82 190 340 100V140H0Z"/><path fill="${color}" opacity=".22" d="M180 140C260 140 300 110 340 102V140Z"/></svg>${icon(14+n)}<section>${body}</section>${btn(go,'❯','arrow')}</div>`
  const fold=key=>btn('fold:'+key,localStorage[key]==='yes'?'⌄':'⌃','fold')
  const list=(a,i)=>a.map((x,j)=>s.hidden.includes(x)?'':btn(x,icon(i+j)+x)).join('')
- home.innerHTML=`<div class="title">${icon(1)}<span>Relyon Softech Ltd - Saral PayPack v21.00 [Premium] - C:\\RajsoftSoft\\SaralPayPack\\Data\\ASHA_SWEETS.RPP</span><div class="push"></div>${btn('Minimise','−')}${btn('Fullscreen','⧉')}${btn('Exit','×')}</div>
+ home.innerHTML=`<div class="title">${icon(1)}<span>Relyon Softech Ltd - Saral PayPack v21.00 [Premium] · ASHA_SWEETS · Browser demo</span><div class="push"></div>${btn('Minimise','−')}${btn('Fullscreen','⧉')}${btn('Exit','×')}</div>
  <nav>${Object.keys(menus).map(x=>btn(menus[x].length?'menu:'+x:x,x)).join('')}</nav>
  <div class="bar">${toolbar.map((x,i)=>btn(extra[x]?'menu:'+x:x,icon(i+2)+x+(extra[x]?' ﹀':'')).replace(' ﹀',' ﹀')).join('')}</div>
  <div class="desk"><svg class="wave" viewBox="0 0 1672 735" preserveAspectRatio="none"><defs><linearGradient id="blue" x2=".8" y2=".4"><stop stop-color="#a9dbff" stop-opacity=".1"/><stop offset="1" stop-color="#68b6ff" stop-opacity=".54"/></linearGradient></defs>
@@ -412,6 +412,7 @@ document.addEventListener('keydown',ev=>{
  if(keys.includes(ev.key)||ev.ctrlKey&&ev.key==='k'){ev.preventDefault();openPage(quick[keys.indexOf(ev.key)]||'Search')}
 })
 api().catch(e=>notify(e.message))
+
 
 
 

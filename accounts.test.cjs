@@ -38,3 +38,17 @@ test('Company isolation, membership, conflicts, revocation and re-login',async()
  await member('logout')
 })
 
+
+test('Registration and login accept short and long passwords and require a value',async()=>{
+ const call=client()
+ for(const password of ['x','a'.repeat(256)]){
+  const name='test_'+crypto.randomUUID().slice(0,10)
+  await call('register',{name,password:''},400)
+  await call('register',{name,password})
+  await call('logout')
+  await call('login',{name,password:''},400)
+  await call('login',{name,password:password+'x'},401)
+  await call('login',{name,password})
+  await call('logout')
+ }
+})

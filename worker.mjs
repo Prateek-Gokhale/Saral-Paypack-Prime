@@ -29,7 +29,7 @@ export default {async fetch(req,env){
  if(op==='logout'){await db('DELETE FROM sessions WHERE token=?',sid).run();return json({},200,cookie(''))}
  if(op==='register'||op==='login'){
  const name=String(body.name||'').trim().toLowerCase(),pass=body.password
- requireThat(/^[a-z0-9_.-]{3,40}$/.test(name)&&typeof pass==='string'&&pass.length>=12&&pass.length<=128,400,'Use a 3–40 character username and a 12–128 character password.')
+ requireThat(/^[a-z0-9_.-]{3,40}$/.test(name)&&typeof pass==='string'&&pass!=='',400,'Use a 3–40 character username and a non-empty password.')
  const bucket=digest((req.headers.get('CF-Connecting-IP')||'local')+':'+Math.floor(now/600000))
  const limit=await db('INSERT INTO throttle VALUES(?,1,?) ON CONFLICT(k) DO UPDATE SET attempts=attempts+1 RETURNING attempts',bucket,now+600000).first()
  requireThat(limit.attempts<=24,429,'Too many attempts. Try again in ten minutes.')

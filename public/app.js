@@ -69,7 +69,7 @@ function render(){
  <div class="columns" ${localStorage.explore==='yes'?'hidden':''}>${groups.map((g,i)=>`<div><h3>${['Employees','Messages','System'][i]}</h3>${g.map((x,j)=>link(x,[17,22,25][i]+j)).join('')}</div>`).join('')}</div></section>
  <section class="panel"><div class="heading"><h2>Quick access</h2><div class="push"></div>${btn('Short keys info',undefined,'link')}${btn('Menu settings',undefined,'link')}${fold('quick')}</div>
  <div class="quick" ${localStorage.quick==='yes'?'hidden':''}>${[0,3].map(start=>'<div>'+quick.slice(start,start+3).map((x,j)=>s.hidden.includes(x)?'':btn(x,svg(29+start+j,'#007aa3')+x+'<kbd>'+keys[start+j]+'</kbd>')).join('')+'</div>').join('')}</div></section></div>
- <footer>${['Video tutorials','Contact us',"What's new",'Remote support'].map(x=>btn(x)).join('')}${btn('HR Analytics',svg(20)+'<b>Saral HRM</b> <i>· &nbsp;AI-powered HR solutions</i>','hrm')}<div class="push">Developed by Relyon Softech Ltd., Bangalore</div>${btn('Licence Info',svg(40)+'Demo licence · 9 Jan 2027','licence')}</footer></div>
+ <footer>${['Video tutorials','Contact us',"What's new",'Remote support'].map(x=>btn(x)).join('')}<a class="hrm" href="https://saral.pro/hr-software/">${svg(20)}<b>Saral HRM</b> <i>· &nbsp;AI-powered HR solutions</i></a><div class="push">Developed by Relyon Softech Ltd., Bangalore</div>${btn('Licence Info',svg(40)+'Demo licence · 9 Jan 2027','licence')}</footer></div>
  <div class="status">${btn('Company',svg(32)+'<b>'+org+'</b>')}${btn('New Month',short(month).replace(' ','/'))}${btn('Quick Info','Quick Info','info')}${btn('Connected users','MU (Client)-'+user)}${btn('Audit Trail',svg(41)+'Server Name : '+esc(location.hostname)+' ('+org+')') }</div>`
 }
 

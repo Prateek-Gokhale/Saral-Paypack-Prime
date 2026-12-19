@@ -27,7 +27,7 @@ const menus={
  Report:items('Analyzers|Summary|Audit Trail|Classification changes|Report Writer|Salary Sheet|Salary Summary FY|PF/ESI Reports|PF ECR|TDS|Overtime Report|STI comparison'),
  Tools:items('Search|Event calendar|General mail|Chat|Connected users'),
  Utility:items('Menu settings|Short keys info|Audit Trail|Backup'),
- Registration:items('Licence Info|Product codes'),Help:items("Quick Start|What's New|Short keys info"),'Contact Us':items('Contact us|Remote support'),'Quick Start':[]}
+ Registration:items('Licence Info|Product codes'),Help:items("Quick Start|What's New|Short keys info|Remote support"),'Contact Us':[],'Quick Start':[]}
 const toolbar=items("New Month|Employee|Leave Tracking|Leave Summary|Salary Editor|Status Reports|Pay Slip|MIS Data|Backup|What's New|Exit")
 const extra={'Leave Tracking':items('Daily leave|Monthly leave|Leave Summary|Leave encashment'),'Status Reports':items('Alerts & Notifications|Process salary|Audit Trail|Salary Sheet'),'MIS Data':items('Analyzers|Employee dashboard|Salary Summary FY|Report Writer'),Backup:items('Backup|Last backup')}
 const events={dob:'Birthday',marriage:'Marriage anniversary',join:'Work anniversary',probation:'Probation',confirmation:'Confirmation',resignation:'Resignation',retirement:'Retirement',exit:'Leaving'}
@@ -275,7 +275,7 @@ function openPage(route,replace=false){
 
  case 'New Company':return createCompany()
  case 'Company':case 'Connected users':return show('Company',companies()+actions(btn('New Company','+ New Company','primary'),company.admin?btn('members','Manage access'):'',btn('Exit','Sign out')))
- case 'Licence Info':case 'Contact us':case 'Remote support':return show(n,'<h3>'+esc(company.name)+'</h3><p>Premium v21.00 · FY '+fy+'</p><p>Vendor registration and remote support are unavailable.</p>'+actions(btn('Product codes'),btn('General mail')))
+ case 'Licence Info':case 'Remote support':return show(n,'<h3>'+esc(company.name)+'</h3><p>Premium v21.00 · FY '+fy+'</p><p>Vendor registration and remote support are unavailable.</p>'+actions(btn('Product codes'),btn('General mail')))
  case 'Product codes':return show(n,table(items('Premium|Professional|Standard|Special (CA)|Corporate|SecuFam Premium|SecuFam Standard|SecuFam Corporate|Saral e-PFESI|Saral ESS').map((name,i)=>({category:name,'FY 2026–27':[8310,8320,8330,8370,8390,8400,8420,8450,8490,8520][i]+'','FY 2027–28':[8530,8540,8550,8560,8570,8580,8590,8600,8650,8660][i]+''})),['category','FY 2026–27','FY 2027–28']))
 
  case 'Last backup':return show(n,'<p>Last backup requested · '+esc(s.backup||'Never')+'</p>'+actions(btn('Backup','Download JSON backup')))
@@ -290,6 +290,7 @@ async function act(el){
  menu.hidden=true
  switch(n){
  case 'New Company':return createCompany()
+ case 'Contact Us':case 'Contact us':return location.assign('https://relyonsoft.com/contact/')
  case 'ESS':return location.assign('https://www.relyonite.com/')
  case 'menu':{
  let r=el.getBoundingClientRect()

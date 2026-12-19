@@ -358,17 +358,48 @@ function gate(title,body){
  home.innerHTML=`<section class="login"><img src="i0.png" alt="Saral PayPack Prime"><h2>${title}</h2>${body}</section>`
 }
 function login(register=false){
- gate(register?'Create your account':'Sign in to PayPack',`<form id="auth"><label>Username<input name="name" required pattern="[a-zA-Z0-9_.\-]{3,40}" title="3–40 letters, numbers, dots, hyphens or underscores" autocomplete="username"></label><label>Password<input name="password" type="password" minlength="12" maxlength="128" required autocomplete="${register?'new':'current'}-password" placeholder="At least 12 characters"></label><button class="primary">${register?'Create account':'Sign in'}</button></form>
- <button type="button" id="alternate" class="link">${register?'Already registered? Sign in':'Create an account'}</button>`)
- $('#alternate').onclick=()=>login(!register)
+ const preview=false
+ const paths=[" <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /> <line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" /> "," <path d=\"m10 17 5-5-5-5\" /> <path d=\"M15 12H3\" /> <path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\" /> "," <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" /> "," <path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" /> "," <rect width=\"20\" height=\"8\" x=\"2\" y=\"2\" rx=\"2\" ry=\"2\" /> <rect width=\"20\" height=\"8\" x=\"2\" y=\"14\" rx=\"2\" ry=\"2\" /> <line x1=\"6\" x2=\"6.01\" y1=\"6\" y2=\"6\" /> <line x1=\"6\" x2=\"6.01\" y1=\"18\" y2=\"18\" /> "," <path d=\"M13 16H8\" /> <path d=\"M14 8H8\" /> <path d=\"M16 12H8\" /> <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" /> "," <circle cx=\"12\" cy=\"8\" r=\"5\" /> <path d=\"M20 21a8 8 0 0 0-16 0\" /> "," <path d=\"M2 22h20\" /> <path d=\"M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.4 2.4 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z\" /> "," <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" /> "," <path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" /> "," <path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" /> "," <path d=\"m16 17 5-5-5-5\" /> <path d=\"M21 12H9\" /> <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" /> "," <circle cx=\"12\" cy=\"8\" r=\"5\" /> <path d=\"M20 21a8 8 0 0 0-16 0\" /> "," <circle cx=\"12\" cy=\"16\" r=\"1\" /> <rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\" /> <path d=\"M7 10V7a5 5 0 0 1 10 0v3\" /> "," <path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" /> "," <path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /> "]
+ const glyph=i=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${paths[i]}</svg>`
+ const features=['Hiring','Onboarding','Time &<br> Attendance','Leave<br> Management','Payroll','TDS<br> Management','Employee Self<br> Service','Travel &<br> Expense','Asset','PMS','Group of<br> Companies','Offboarding']
+ const text=preview?'Browser demo · Use the prefilled sample account':register?'Choose a username and a password of at least 12 characters':'Sign in to continue to your workspace'
+ home.className='signin'
+ home.innerHTML=`<section class="welcome-art" aria-label="Saral Paypack Prime">
+ <img class="teampic" src="team.webp" alt="Payroll team reviewing employee records">
+ <h2>Saral Paypack Prime</h2><p>A complete payroll solution</p>
+ <ul>${features.map((name,i)=>`<li><span>${glyph(i)}</span>${name}</li>`).join('')}</ul></section>
+ <section class="signpanel"><img class="saral" src="saral.png" alt="Saral">
+ <div class="signbody"><div class="miniBrand">Saral Paypack Prime<small>A complete payroll solution</small></div>
+ <h2>${register?'Create your account':'Welcome back'}</h2><p>${text}</p>
+ <form id="auth">
+ <label for="uname">Username</label>
+ <div class="entry">${glyph(12)}<input id="uname" name="name" required pattern="[a-zA-Z0-9_.\\-]{3,40}" title="3–40 letters, numbers, dots, hyphens or underscores" placeholder="Enter your username" ${preview?'readonly value="ADMIN" autocomplete="off"':'autocomplete="username"'}></div>
+ <label for="secret">Password</label>
+ <div class="entry">${glyph(13)}<input type="password" id="secret" name="password" required minlength="12" maxlength="128" placeholder="Enter your password" ${preview?'readonly value="Paypack demo" autocomplete="off"':'autocomplete="'+(register?'new':'current')+'-password"'}><button type="button" id="reveal" aria-label="Show password">${glyph(14)}</button></div>
+ <div class="support">${preview?'':`<button id="alternate" type="button">${register?'Back to login':'Create account'}</button>`}${register?'':'<button id="forgot" type="button">Forgot password?</button>'}</div>
+ <p id="hint" role="status" hidden></p>
+ <button class="primary" type="submit">${register?'Create account':'Login'}</button></form>
+ <div class="ver">v21.00</div>
+ <div class="appbox"><a href="https://onelink.to/pywr7a" target="_blank" rel="noopener noreferrer"><img src="ess-qr.png" class="qr" alt="QR code for the ESS mobile app"><span><b>Get the ESS mobile app</b><small>Scan to download on Android or iOS</small><img src="stores.png" alt="Google Play and App Store"></span></a></div>
+ </div></section>`
+ const hint=msg=>{ $('#hint').hidden=false;$('#hint').textContent=msg }
+ $('#reveal').onclick=()=>{
+ const input=$('#secret'),show=input.type==='password'
+ input.type=show?'text':'password'
+ $('#reveal').innerHTML=glyph(show?15:14)
+ $('#reveal').setAttribute('aria-label',show?'Hide password':'Show password')
+ }
+ if($('#forgot'))$('#forgot').onclick=()=>hint(preview?'The demo account is already filled in. Select Login to explore.':'Check your browser’s saved passwords. Password reset is unavailable for this prototype.')
+ if($('#alternate'))$('#alternate').onclick=()=>login(!register)
  $('#auth').onsubmit=async ev=>{
  ev.preventDefault();ev.stopPropagation()
- let form=ev.target
- form.querySelector('button').disabled=true
+ const form=ev.target,submit=form.querySelector('[type=submit]')
+ submit.disabled=true
  try{await request(register?'register':'login',Object.fromEntries(new FormData(form)));await boot()}
- catch(e){notify(e.message);form.querySelector('button').disabled=false}
+ catch(e){hint(e.message);submit.disabled=false}
  }
 }
+
 async function boot(id=sessionStorage.payCompany){
  account=await request('list')
  if(!account){sessionStorage.removeItem('payCompany');return login()}

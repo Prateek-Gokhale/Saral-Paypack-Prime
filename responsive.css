@@ -1,0 +1,164 @@
+/* Adapt to the browser's available area, including OS scaling and zoom. */
+@media screen{
+ main:not(.signin):not(.gate){font-size:clamp(12px,min(1.025vw,2.14dvh),34px)}
+ .desk .logo{width:12.7em}
+ .title button{flex-shrink:0}
+ .status button:last-child{min-width:0;flex-shrink:1}
+ .intro>.push{min-width:0}
+ .intro h1{overflow-wrap:anywhere}
+ .intro,.heading,.card{height:auto}
+ .intro{min-height:7.48em}
+ .heading{min-height:1.94em}
+ .card small{flex-wrap:wrap}
+ .card .tile{pointer-events:none}
+ .columns button,.quick button{max-width:100%}
+ nav,.bar,footer,.status{flex-wrap:wrap;height:auto;overflow:visible}
+ nav{min-height:2.15em;align-items:stretch}
+ nav button{height:auto;min-height:2em}
+ .bar{min-height:2.86em;padding-block:.25em}
+ footer{min-height:3.08em}
+ .status{min-height:1.45em}
+ .gate .login{max-height:calc(100dvh - 44px);overflow:auto}
+ dialog{max-height:94dvh}
+ dialog header{overflow-wrap:anywhere}
+ dialog header small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:42%}
+}
+@media screen and (min-width:1800px){
+ .desk{padding-inline:max(2.3em,calc((100vw - 120em)/2))}
+ nav,.bar,.status{padding-inline:max(.65em,calc((100vw - 123em)/2))}
+ .status button:first-child{width:29em}
+ dialog{width:min(82vw,74em);font-size:clamp(16px,.95vw,32px)}
+ dialog h2{font-size:1.32em}
+ dialog table,.grid label,.chart button{font-size:.9em}
+ aside{font-size:clamp(16px,.95vw,32px)}
+}
+@media screen and (min-width:900px) and (max-width:1150px){
+ .desk{padding-inline:1.25em}
+ .cards{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.63fr);gap:.85em}
+ .panels{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:.85em;margin-block:1.4em}
+ .panel{padding:.62em .75em .8em}
+ .card{padding:1em .68em .65em 1em;font-size:.94em}
+ .card:last-child{padding-right:.35em}
+ .alerts{column-gap:.7em}
+ .card strong{font-size:1.78em}
+ .heading{gap:1em}
+ .heading .link{font-size:.9em}
+ .heading h2{font-size:1.12em}
+ .quick button{gap:.4em}
+ .status button:first-child{width:25vw}
+ nav{padding-inline:.35em}
+ nav button{padding-inline:.29em}
+ .bar{gap:.11em;padding-inline:.28em}
+ .bar button{padding-inline:.34em;gap:.21em}
+ .bar svg{width:1.24em}
+ .bar svg+svg{width:.83em}
+ .intro{min-height:6.4em}
+ footer{gap:1.15em}
+}
+@media screen and (min-width:900px) and (max-width:1050px){
+ .bar button{padding-inline:.23em}
+ .bar svg{width:1.1em}
+ .bar{justify-content:center}
+ .heading{gap:.75em}
+ .heading .link{font-size:.83em}
+ .fold{margin-left:0}
+ .card small .link{margin-left:0}
+ nav button{padding-inline:.2em}
+ .status{gap:.6em}
+ .meta{font-size:.87em}
+}
+@media screen and (max-width:899px){
+ nav,.bar,footer,.status{justify-content:center;gap:.3em .55em;padding:.42em}
+ nav button,.bar button{min-height:2.45em}
+ .status button,.status button:first-child,.status button:last-child{max-width:100%;flex-shrink:0}
+ .status button:last-child{white-space:normal;overflow-wrap:anywhere}
+ footer .push{margin-left:0}
+ .intro{min-height:0;padding-block:1em}
+ .meta{white-space:normal}
+ .desk{padding-inline:1em}
+ .desk .logo{margin-block:.5em}
+ .heading{flex-wrap:wrap;gap:.6em}
+ .fold{margin-left:auto}
+ .title span{min-width:0}
+ .chart button{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);overflow-wrap:anywhere}
+}
+@media screen and (max-height:600px) and (min-width:900px){
+ .intro{min-height:5.4em;padding-block:.45em}
+ .desk .logo{margin-top:0;width:11em}
+ .panels{margin-block:1em}
+ .heading{margin-bottom:.4em}
+}
+@media screen and (min-width:961px){
+ main.signin{font-size:clamp(12px,min(.92vw,1.8dvh),34px)}
+ .welcome-art .teampic{max-width:min(100%,92dvh)}
+ .welcome-art ul{max-width:min(96%,92dvh)}
+ .signbody{width:clamp(320px,55.4%,31em)}
+ .saral{max-width:9.15em}
+}
+@media screen and (min-width:961px) and (max-height:660px){
+ .welcome-art .teampic{max-width:min(100%,88dvh)}
+ .welcome-art ul{margin:1em auto;max-width:min(96%,max(470px,92dvh))}
+ .signpanel{padding:5.4em 0 .9em}
+ .signbody label{margin:.74em 0 .48em}
+ .signbody>p{margin-bottom:.85em}
+ .ver{padding:.8em}
+ .appbox{margin-top:1em}
+ .appbox a{padding:.66em 0}
+ .saral{top:1em;width:7.4em}
+}
+@media screen and (max-width:960px) and (max-height:850px){
+ main.signin{font-size:clamp(14px,1.99dvh,16px)}
+ .signpanel{padding:1.5em 0}
+ .miniBrand{margin-bottom:1em}
+ .saral{top:1.5em;width:5.5em}
+ .signbody label{margin:.8em 0 .5em}
+ .signbody>p{margin-bottom:.9em}
+ .ver{padding:.84em}
+ .appbox{margin-top:1em}
+}
+@media screen and (max-width:960px) and (max-height:665px){
+ .signpanel{padding:1em 0}
+ .signbody{width:min(92%,420px)}
+ .signbody .entry{height:2.85em}
+ .signbody .primary{height:2.6em}
+ .appbox a{padding:.5em 0}
+ .appbox .qr{width:5em}
+ .support{margin:.75em 0}
+ .signbody h2{font-size:1.55em}
+ .saral{width:4.3em;top:1em}
+ .miniBrand{font-size:1.13em}
+}
+@media screen and (max-width:600px){
+ .signpanel{padding-top:4.95em}
+ .saral{top:1em;width:6em}
+}
+
+@media screen and (min-width:900px) and (max-width:1000px){
+ .bar{display:grid;grid-template-columns:repeat(6,1fr);gap:.22em}
+ .bar button{justify-content:center}
+ nav{justify-content:center}
+}
+@media screen and (min-width:961px) and (min-aspect-ratio: 19/10){
+ .welcome-art .teampic{mask-image:linear-gradient(black 92%,transparent),linear-gradient(90deg,transparent,black 5%,black 95%,transparent);mask-composite:intersect}
+ .welcome-art {background:linear-gradient(110deg,#bde5ff 5%,#edf9ff 44%,white 75%)}
+}
+
+@media screen and (min-width:900px) and (max-width:960px){
+ nav{display:grid;grid-template-columns:repeat(8,auto);justify-content:space-evenly}
+ nav button{justify-content:center}
+}
+@media screen and (min-width:900px) and (max-height:550px){
+ .intro{min-height:4.5em;padding:0}
+ .panels{margin-block:.6em}
+ .heading{margin-bottom:.25em}
+ footer{min-height:2.4em}
+ .panel{padding-block:.4em}
+ .status{min-height:1.6em}
+}
+@media screen and (max-height:505px) and (min-width:700px) and (max-width:960px){
+ .signbody{width:93%;display:grid;grid-template-columns:1fr 1fr;column-gap:2.5em;align-items:center}
+ .signbody form{grid-column:2;grid-row:1/6}
+ .miniBrand,.signbody h2,.signbody>p,.signbody .ver,.appbox{grid-column:1}
+ .signpanel{padding-top:4em}
+}
+

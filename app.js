@@ -388,7 +388,7 @@ async function act(el){
  case 'menu':{
  let r=el.getBoundingClientRect()
  menu.innerHTML=(menus[id]||extra[id]).map(x=>btn(x,x.replace('analyze:',''))).join('');menu.hidden=false
- menu.style.top=r.bottom+'px';menu.style.left=Math.max(0,Math.min(innerWidth-menu.offsetWidth-8,r.left))+'px';break}
+ menu.style.maxHeight=Math.max(92,innerHeight-r.bottom-8)+'px';menu.style.top=Math.max(0,Math.min(r.bottom,innerHeight-menu.offsetHeight-4))+'px';menu.style.left=Math.max(0,Math.min(innerWidth-menu.offsetWidth-8,r.left))+'px';break}
  case 'fold':localStorage[id]=localStorage[id]==='yes'?'no':'yes';render();break
  case 'Fullscreen':return document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
  case 'close':return dlg.close()
@@ -484,3 +484,5 @@ if(sessionStorage.payDemo==='yes')api().catch(e=>notify(e.message));else login()
 
 
 
+
+window.addEventListener('resize',()=>{menu.hidden=true})

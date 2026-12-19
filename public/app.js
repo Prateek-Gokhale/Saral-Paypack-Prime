@@ -203,6 +203,10 @@ function slip(e){
  $('[data-go="fill"]').onclick=ev=>{ev.stopPropagation();fill()};fill()
 }
 function openPage(route,replace=false){
+ if(route.toLowerCase()==="what's new"){
+  window.open('release-notes-v21.pdf','_blank','noopener,noreferrer')
+  return
+ }
  let [n,id]=route.split(':')
  if(dlg.open&&!replace)historyStack.push(screen)
  if(!dlg.open)historyStack=[]
@@ -273,7 +277,7 @@ function openPage(route,replace=false){
  case 'Company':case 'Connected users':return show('Company',companies()+actions(btn('New Company','+ New Company','primary'),company.admin?btn('members','Manage access'):'',btn('Exit','Sign out')))
  case 'Licence Info':case 'Contact us':case 'Remote support':return show(n,'<h3>'+esc(company.name)+'</h3><p>Premium v21.00 · FY '+fy+'</p><p>Vendor registration and remote support are unavailable.</p>'+actions(btn('Product codes'),btn('General mail')))
  case 'Product codes':return show(n,table(items('Premium|Professional|Standard|Special (CA)|Corporate|SecuFam Premium|SecuFam Standard|SecuFam Corporate|Saral e-PFESI|Saral ESS').map((name,i)=>({category:name,'FY 2026–27':[8310,8320,8330,8370,8390,8400,8420,8450,8490,8520][i]+'','FY 2027–28':[8530,8540,8550,8560,8570,8580,8590,8600,8650,8660][i]+''})),['category','FY 2026–27','FY 2027–28']))
- case "What's new":case "What's New":return show('What’s new · v21.00','<p>18 December 2026 · Interactive payroll dashboards, classification history, bilingual payslips and period comparisons.</p>'+actions(btn('Analyzers'),btn('Employee 360°'),btn('Pay Slip'),btn('Product codes'),btn('PF ECR')))
+
  case 'Last backup':return show(n,'<p>Last backup requested · '+esc(s.backup||'Never')+'</p>'+actions(btn('Backup','Download JSON backup')))
  case 'Exit':return signOut()
  case 'Minimise':return show(esc(company.name),actions(btn('close','Resume'),btn('Exit','Sign out')))

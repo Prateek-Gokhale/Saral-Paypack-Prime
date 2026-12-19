@@ -1,1 +1,1 @@
-{"name":"paypack-local","private":true,"scripts":{"start":"node server.cjs","test":"node --test test.cjs"},"engines":{"node":">=22.13"}}
+{"name":"saral-paypack-prime","private":true,"scripts":{"start":"wrangler d1 execute saral-paypack-prime --local --file=schema.sql && wrangler dev --local --port 4274","test":"node --test test.cjs","deploy":"wrangler d1 execute saral-paypack-prime --remote --file=schema.sql && wrangler deploy","test:accounts":"node --test accounts.test.cjs"},"engines":{"node":">=22.13"},"devDependencies":{"wrangler":"4.176.0"}}

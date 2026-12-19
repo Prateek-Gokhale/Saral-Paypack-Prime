@@ -9,8 +9,7 @@ let s,m,rows,month,fy,day,active,historyStack=[],screen='',timer,exportRows,expo
 const demo='2026-12-18',dt=d=>new Date(d+'T12:00:00'),short=d=>dt(d+'-01').toLocaleString('en-GB',{month:'short',year:'numeric'})
 function notify(t){(dlg.open?dlg:document.body).append(out);out.textContent=t;out.hidden=false;clearTimeout(timer);timer=setTimeout(()=>out.hidden=true,3400)}
 async function api(type,id,data){
- const r=await fetch('/api',type?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:s.version,type,id,data})}:{})
- const x=await r.json();if(!r.ok)throw Error(x.error)
+ const x=await request(type?'save':'load',type?{command:{version:s.version,type,id,data}}:{})
  s=x;month=s.month;m=s.months[month];day=month==='2026-12'?demo:month+'-01'
  fy=+month.slice(0,4)-(+month.slice(5)<4);active=(m.snapshot||s.employees).filter(e=>e.join.slice(0,7)<=month&&(!e.exit||e.exit.slice(0,7)>=month))
  rows=active.map(e=>compute(e,month,m));render()
@@ -18,7 +17,7 @@ async function api(type,id,data){
 const quick=['Report Writer','Salary Sheet','PF/ESI Reports','Bank Statement','Lock Month'],keys=['F2','F4','F6','F7','F8']
 const groups=[items('Summary|Employee profile|Cost centre|Attrition|Classification info'),items('Send message|General mail|Chat'),items('Last backup|Licence Info|Connected users|Search')]
 const menus={
- File:items('Company|New Month|Backup|Last backup|Exit'),'Data Setting':items('Company|Menu settings|Lock Month|Holidays'),HRM:items('HR Analytics|Employee updates|Event calendar|Chat'),
+ File:items('New Company|Company|New Month|Backup|Last backup|Exit'),'Data Setting':items('Company|Menu settings|Lock Month|Holidays'),HRM:items('HR Analytics|Employee updates|Event calendar|Chat'),
  Master:items('Employee|Employee 360°|Classification info|Cost centre|Salary structure'),
  Attendance:items('Attendance register|Leave Tracking|Leave Summary|Holidays|Overtime Report'),
  'Pre Salary Transactions':items('Monthly Salary Rate|Advance|Loan|Insurance|Bonus|Reimbursement|Arrears|Other earnings|Incentive|Gratuity|Settlement'),
@@ -46,13 +45,13 @@ function render(){
  const card=(n,color,tint,go,body)=>`<div role="button" tabindex="0" class="card" style="--c:${color};--t:${tint}" data-go="${go}"><svg class="swoop" viewBox="0 0 340 140" preserveAspectRatio="none"><path fill="${color}" opacity=".085" d="M0 42Q82 190 340 100V140H0Z"/><path fill="${color}" opacity=".22" d="M180 140C260 140 300 110 340 102V140Z"/></svg>${icon(14+n)}<section>${body}</section>${btn(go,'❯','arrow')}</div>`
  const fold=key=>btn('fold:'+key,localStorage[key]==='yes'?'⌄':'⌃','fold')
  const list=(a,i)=>a.map((x,j)=>s.hidden.includes(x)?'':btn(x,icon(i+j)+x)).join('')
- home.innerHTML=`<div class="title">${icon(1)}<span>Relyon Softech Ltd - Saral PayPack v21.00 [Premium] - C:\\RajsoftSoft\\SaralPayPack\\Data\\ASHA_SWEETS.RPP</span><div class="push"></div>${btn('Minimise','−')}${btn('Fullscreen','⧉')}${btn('Exit','×')}</div>
+ home.innerHTML=`<div class="title">${icon(1)}<span>Relyon Softech Ltd - Saral PayPack v21.00 [Premium] · ${esc(company.name)}</span><div class="push"></div>${btn('Minimise','−')}${btn('Fullscreen','⧉')}${btn('Exit','×')}</div>
  <nav>${Object.keys(menus).map(x=>btn(menus[x].length?'menu:'+x:x,x)).join('')}</nav>
  <div class="bar">${toolbar.map((x,i)=>btn(extra[x]?'menu:'+x:x,icon(i+2)+x+(extra[x]?' ﹀':'')).replace(' ﹀',' ﹀')).join('')}</div>
  <div class="desk"><svg class="wave" viewBox="0 0 1672 735" preserveAspectRatio="none"><defs><linearGradient id="blue" x2=".8" y2=".4"><stop stop-color="#a9dbff" stop-opacity=".1"/><stop offset="1" stop-color="#68b6ff" stop-opacity=".54"/></linearGradient></defs>
  <path fill="url(#blue)" d="M0 133Q238 158 546 0H882Q438 249 0 133M0 611C790 840 951 602 1672 502V735H0Z"/>
  <path fill="url(#blue)" d="M0 130Q232 209 689 0H660Q421 252 0 130M0 608C310 664 590 890 1672 626V735H0M960 735C1370 701 1450 605 1672 562V640Q1570 671 1470 735Z"/></svg>
- <div class="intro"><img class="logo" src="i0.png" alt="Saral PayPack Prime"><div class="push"><h1>${icon(13)}Good afternoon, ADMIN</h1><div class="meta">${btn('Chat','<b>☵ Chat</b> • No one online')}${dt(day).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}<span>REYAN SOFTECH LIMITED</span><span>ASHA_SWEETS</span></div></div></div>
+ <div class="intro"><img class="logo" src="i0.png" alt="Saral PayPack Prime"><div class="push"><h1>${icon(13)}Welcome, ${esc(account.username)}</h1><div class="meta">${btn('Chat','<b>☵ Chat</b> • No one online')}${dt(day).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}<span>${btn('Company',esc(company.name))}</span><span>${btn('Exit','Sign out')}</span></div></div></div>
  <div class="cards">
  ${card(0,'#0063ff','#bad8ff','New Month',`Pay month &nbsp; : FY ${fy}-${(fy+1)%100}<strong>${short(month)}</strong><small><b class="tick">${m.attendance?'✓':'○'}</b> Attendance &nbsp; <b class="tick">${m.payroll?'✓':'○'}</b> Payroll ${m.locked?'🔒':''}</small>`)}
  ${card(1,'#03b850','#c3f9e9','Employee',`Employees<strong>${rows.length}</strong><small>Joined ${active.filter(e=>e.join.startsWith(month)).length||''} &nbsp;·&nbsp; ${active.filter(e=>e.exit?.startsWith(month)).length} left in ${short(month).split(' ')[0]}</small>`)}
@@ -63,7 +62,7 @@ function render(){
  <div class="panel"><div class="heading">${icon(19)}<h2>Quick access</h2><div class="push"></div>${btn('Short keys info',undefined,'link')}${btn('Menu settings',undefined,'link')}${fold('quick')}</div>
  <div class="quick" ${localStorage.quick==='yes'?'hidden':''}>${[0,3].map(start=>'<div>'+quick.slice(start,start+3).map((x,j)=>s.hidden.includes(x)?'':btn(x,icon(38+start+j)+x+'<kbd>'+keys[start+j]+'</kbd>')).join('')+'</div>').join('')}</div></div></div>
  <footer>${['Video tutorials','Contact us',"What's new",'Remote support'].map((x,i)=>i?'<span>'+btn(x)+'</span>':btn(x)).join('')}<span>${btn('HR Analytics','<b>★ Saral HRM</b>')}</span>${btn('HR Analytics','AI-powered HR solutions')}<div class="push">Developed by Relyon Softech Ltd., Bangalore</div><span>${btn('Licence Info','🛡 Licence Expiry: 18 Dec 2027')}</span><span>9.3.0.7667</span></footer></div>
- <div class="status">${btn('Company','◩ &nbsp; ASHA SWEET CENTER') }${btn('New Month','▣ &nbsp;'+short(month).replace(' ',''))}${btn('Audit Trail','✅ Local demo')} M:${month.slice(5)} (Chat: ADMIN) <i>◉</i> Server Name : SPS1 (SQLite / ASHA SWEETS)</div>`
+ <div class="status">${btn('Company','◩ &nbsp; '+esc(company.name)) }${btn('New Month','▣ &nbsp;'+short(month).replace(' ',''))}${btn('Audit Trail','✓ Shared database')} M:${month.slice(5)} <i>◉</i> ${esc(account.username)} · ${company.admin?"Owner":"Member"}</div>`
 }
 
 const labels={earnedPF:'Earned PF earnings',theoryPF:'Theoretical PF earnings',id:'Ref. No.',name:'Employee',dept:'Department',basic:'Basic',rate:'Monthly rate',dob:'Birth date',join:'Joining',exit:'Leaving',employeePF:'PF enabled',higher:'Higher pension',esi:'ESI',office:'PF office',cutoff:'PF cutoff',previous:'Previous employer salary',pt:'Professional tax',ot:'Overtime ₹',otesi:'OTESI',leave:'Paid leave',unpaid:'Unpaid days',leaveDate:'Leave starts',group:'Group insurance',other:'Other earnings',settlement:'Full & final',exgratia:'Ex-gratia',pension:'Additional pension',net:'Net pay',paid:'Pay days',hra:'HRA',uan:'UAN',pf:'PF',tds:'TDS',sss:'SSS'}
@@ -88,7 +87,7 @@ function download(filename,data,type='application/json'){
 }
 function show(title,html){
  menu.hidden=true
- dlg.innerHTML=`<header>${historyStack.length?btn('back','‹'):''}<h2>${esc(title)}</h2><div class="push"></div><small style="color:white">${short(month)} · Local demo</small>${btn('close','×')}</header><article>${html}</article>`
+ dlg.innerHTML=`<header>${historyStack.length?btn('back','‹'):''}<h2>${esc(title)}</h2><div class="push"></div><small style="color:white">${company?short(month)+" · "+esc(company.name):"Saral PayPack Prime"}</small>${btn('close','×')}</header><article>${html}</article>`
  if(!dlg.open)dlg.showModal()
  dlg.scrollTop=0
 }
@@ -189,7 +188,7 @@ function slip(e){
  convert()
  let a=localStorage.lang=$('#lang').value,b=localStorage.second=$('#second').value
  let caps=items(languages[a]).map((c,i)=>`<span contenteditable="true">${c}${languages[b]&&a!==b?' / '+items(languages[b])[i]:''}</span>`)
- $('.slip').innerHTML=`<h2>ASHA SWEET CENTER · ${caps[0]}</h2><p>${caps[1]} &nbsp; ${esc(e.name)} · ${e.id} &nbsp; | &nbsp; ${caps[2]} &nbsp; ${short(month)}</p><p>${caps[11]} &nbsp; ${e.paid} / ${e.days}</p><table>${['basic','hra','allowance','extra','gross','deductions','reimbursement','net'].map((k,i)=>`<tr><td>${caps[i+3]}${k==='deductions'?' (PF '+e.pf+', ESI '+e.esi+', TDS '+(e.tds||0)+')':''}</td><td>₹ ${money(e[k])}</td></tr>`).join('')}</table><p>${esc(e.remarks)}</p><small>Sample payroll · ${m.locked?'Locked':'Draft'}</small>`
+ $('.slip').innerHTML=`<h2>${esc(company.name)} · ${caps[0]}</h2><p>${caps[1]} &nbsp; ${esc(e.name)} · ${e.id} &nbsp; | &nbsp; ${caps[2]} &nbsp; ${short(month)}</p><p>${caps[11]} &nbsp; ${e.paid} / ${e.days}</p><table>${['basic','hra','allowance','extra','gross','deductions','reimbursement','net'].map((k,i)=>`<tr><td>${caps[i+3]}${k==='deductions'?' (PF '+e.pf+', ESI '+e.esi+', TDS '+(e.tds||0)+')':''}</td><td>₹ ${money(e[k])}</td></tr>`).join('')}</table><p>${esc(e.remarks)}</p><small>Sample payroll · ${m.locked?'Locked':'Draft'}</small>`
  }
  $('#lang').onchange=$('#second').onchange=fill
  $('[data-go="fill"]').onclick=ev=>{ev.stopPropagation();fill()};fill()
@@ -203,7 +202,7 @@ function openPage(route,replace=false){
  let e=rows.find(r=>r.id===(id||chosen))||rows[0],emp=s.employees.find(r=>r.id===(id||chosen))||active[0]
  if(id&&/^\d+$/.test(id))chosen=id
  const recent=JSON.parse(localStorage.recent||'["Salary Editor","Pay Slip","Leave Summary"]')
- if(!id&&!['Quick Start','Exit','Minimise','back','Search'].includes(n))localStorage.recent=JSON.stringify([...new Set([n,...recent])].slice(0,5))
+ if(!id&&!['New Company','Quick Start','Exit','Minimise','back','Search'].includes(n))localStorage.recent=JSON.stringify([...new Set([n,...recent])].slice(0,5))
  if(['salary','att','Computation Details','Pay Slip'].includes(n)&&(!e||id&&e.id!==id))return show(n,'Employee unavailable in this month.'+actions(btn('New Month')))
  switch(n){
  case 'edit':return show(id?'Edit employee':'Add employee',form('employee',empFields,id?emp:{join:month+'-01',employeePF:true,cutoff:15000}))
@@ -245,7 +244,7 @@ function openPage(route,replace=false){
  case 'Audit Trail':return show(n,exportsBar()+table(s.audit,['stamp','action']))
  case 'wish':case 'General mail':case 'Chat':case 'Send message':{
  let mail=n==='wish'||n==='General mail'
- return show(mail?'General mail':n,`<p class="note">Local mailbox · ADMIN only. ${mail?'Open a draft in your email app for external delivery.':'Attachments are saved locally (up to 1 MB).'}</p><form id="message"><div class="actions"><input name="to" required value="${id?esc(emp.email):mail?'':'ADMIN'}" placeholder="Recipient">${mail?'':'<input type="file" name="upload">'}</div><textarea rows="3" required maxlength="4000" name="body" placeholder="Write a message">${id?'Best wishes, '+esc(emp.name)+'!':''}</textarea><div class="actions"><button class="primary">${mail?'Save draft':'Send locally'}</button>${mail?btn('mailto','Open email app'):''}</div></form>`+
+ return show(mail?'General mail':n,`<p class="note">Shared mailbox · Visible to all company members. ${mail?'Open a draft in your email app for external delivery.':'Company attachments (up to 1 MB).'}</p><form id="message"><div class="actions"><input name="to" required value="${id?esc(emp.email):mail?'':esc(account.username)}" placeholder="Recipient">${mail?'':'<input type="file" name="upload">'}</div><textarea rows="3" required maxlength="4000" name="body" placeholder="Write a message">${id?'Best wishes, '+esc(emp.name)+'!':''}</textarea><div class="actions"><button class="primary">${mail?'Save draft':'Save message'}</button>${mail?btn('mailto','Open email app'):''}</div></form>`+
  s.messages.filter(x=>x.channel===(mail?'General mail':n)).map((x,i)=>`<p class="note"><small>To ${esc(x.to)} · ${esc(x.time)}</small><br>${esc(x.body)} ${x.file?btn('download:'+s.messages.indexOf(x),esc(x.filename),'link'):''}</p>`).join(''))
  }
 
@@ -259,11 +258,15 @@ function openPage(route,replace=false){
  $('#search').oninput=search;return search()
  }
  case 'Import employees':return show(n,'<p>Append employees from a JSON array. Each entry needs name, dept, basic and join (YYYY-MM-DD). Review a backup first.</p><form id="import" class="actions"><input type="file" name="file" accept=".json" required><button>Import JSON</button></form>'+actions(btn('Backup'),btn('template','Sample JSON')))
- case 'Company':case 'Licence Info':case 'Connected users':case 'Contact us':case 'Remote support':return show(n,'<h3>ASHA SWEET CENTER · ASHA_SWEETS</h3><p>Premium v21.00 · FY '+fy+' · '+(fy===2027?'8530':fy===2026?'8310':'Demo')+'</p><p>ADMIN · 1 local session · SQLite</p><p class="note">Demonstration company. Licence details are illustrative. Vendor registration, remote support and live chat services are disconnected.</p>'+actions(btn('Product codes'),btn('Chat'),btn('General mail')))
+
+ case 'New Company':return createCompany()
+ case 'Company':case 'Connected users':return show('Company',companies()+actions(btn('New Company','+ New Company','primary'),company.admin?btn('members','Manage access'):'',btn('Exit','Sign out')))
+ case 'Licence Info':case 'Contact us':case 'Remote support':return show(n,'<h3>'+esc(company.name)+'</h3><p>Premium v21.00 · FY '+fy+'</p><p>Vendor registration and remote support are unavailable.</p>'+actions(btn('Product codes'),btn('General mail')))
  case 'Product codes':return show(n,table(items('Premium|Professional|Standard|Special (CA)|Corporate|SecuFam Premium|SecuFam Standard|SecuFam Corporate|Saral e-PFESI|Saral ESS').map((name,i)=>({category:name,'FY 2026–27':[8310,8320,8330,8370,8390,8400,8420,8450,8490,8520][i]+'','FY 2027–28':[8530,8540,8550,8560,8570,8580,8590,8600,8650,8660][i]+''})),['category','FY 2026–27','FY 2027–28']))
  case "What's new":case "What's New":return show('What’s new · v21.00','<p>18 December 2026 · Interactive payroll dashboards, classification history, bilingual payslips and period comparisons.</p>'+actions(btn('Analyzers'),btn('Employee 360°'),btn('Pay Slip'),btn('Product codes'),btn('PF ECR')))
  case 'Last backup':return show(n,'<p>Last backup requested · '+esc(s.backup||'Never')+'</p>'+actions(btn('Backup','Download JSON backup')))
- case 'Exit':case 'Minimise':return show('ASHA SWEET CENTER','<p>Local changes are saved. Close this browser tab to leave the workspace.</p>'+actions(btn('close','Resume')))
+ case 'Exit':return signOut()
+ case 'Minimise':return show(esc(company.name),actions(btn('close','Resume'),btn('Exit','Sign out')))
  case 'Leave Tracking':return report('Attendance register')
  default:return report(n)
  }
@@ -272,11 +275,16 @@ async function act(el){
  let route=el.dataset.go,[n,id]=route.split(':')
  menu.hidden=true
  switch(n){
+ case 'New Company':return createCompany()
  case 'menu':{
  let r=el.getBoundingClientRect()
  menu.innerHTML=(menus[id]||extra[id]).map(x=>btn(x)).join('');menu.hidden=false
  menu.style.top=r.bottom+'px';menu.style.left=Math.max(0,Math.min(innerWidth-menu.offsetWidth-8,r.left))+'px';break}
  case 'fold':localStorage[id]=localStorage[id]==='yes'?'no':'yes';render();break
+ case 'Exit':return signOut()
+ case 'switch':return choose(id)
+ case 'members':return manage()
+ case 'revoke':return manage('revoke',id)
  case 'Fullscreen':return document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
  case 'close':return dlg.close()
  case 'back':return openPage(historyStack.pop(),true)
@@ -285,7 +293,7 @@ async function act(el){
  let cell=v=>{let x=String(v??'');return '"'+(/^\s*[=+@-]/.test(x)?"'":'')+x.replaceAll('"','""')+'"'}
  return download('PayPack-'+month+'.csv','\ufeff'+[exportKeys.map(label),...exportRows.map(e=>exportKeys.map(k=>e[k]))].map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8')}
  case 'toggle':await api(id);return openPage(screen,true)
- case 'Backup':await api('backup');download('ASHA_SWEETS-'+month+'.json',JSON.stringify(s));return openPage('Last backup',true)
+ case 'Backup':await api('backup');download(company.name+'-'+month+'.json',JSON.stringify(s));return openPage('Last backup',true)
  case 'template':return download('sample.json',JSON.stringify([{name:'Sample Employee',dept:'HR',basic:30000,join:month+'-01',employeePF:true}]))
  case 'mailto':{let f=$('#message');location.href='mailto:'+encodeURIComponent(f.to.value)+'?body='+encodeURIComponent(f.body.value);break}
  case 'download':{let a=s.messages[id];download(a.filename,await (await fetch(a.file)).blob(),'application/octet-stream');break}
@@ -297,6 +305,8 @@ async function submit(f){
  for(let checkbox of f.querySelectorAll('[type=checkbox]'))obj[checkbox.name]=checkbox.checked
  let next=screen
  switch(f.id){
+ case 'companyForm':return choose((await request('create',{name:obj.name,month:obj.month,sample:obj.sample})).id)
+ case 'grant':return manage('grant',obj.name)
  case 'employee':await api('employee',id,obj);next='profile:'+(id||s.employees.at(-1).id);break
  case 'period':await api('month',null,obj.month);break
  case 'holiday':await api('holiday',null,obj.day);break
@@ -309,7 +319,7 @@ async function submit(f){
  data.filename=obj.upload.name;data.file=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(obj.upload)})}
  await api('message',null,data);next=data.channel;break}
  }
- openPage(next,true);notify('Saved locally')
+ openPage(next,true);notify('Saved')
 }
 document.addEventListener('click',ev=>{let el=ev.target.closest('[data-go]');if(el)act(el).catch(e=>notify(e.message));else menu.hidden=true})
 document.addEventListener('submit',ev=>{ev.preventDefault();submit(ev.target).catch(e=>notify(e.message))})
@@ -317,9 +327,65 @@ document.addEventListener('change',ev=>{if(ev.target.id==='pick'){chosen=ev.targ
 document.addEventListener('keydown',ev=>{
  if(ev.key==='Escape')menu.hidden=true
  if(ev.key==='Enter'&&ev.target.matches('tr[data-go],div[data-go]'))ev.target.click()
+ if(!company)return
  if(keys.includes(ev.key)||ev.ctrlKey&&ev.key==='k'){ev.preventDefault();openPage(quick[keys.indexOf(ev.key)]||'Search')}
 })
-api().catch(e=>notify(e.message))
+let account,company
+async function request(op,data={}){
+ const res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,cid:company?.id,...data})})
+ const value=await res.json()
+ if(res.status===401&&op!=='login'){if(op==='list')return null;location.reload()}
+ if(!res.ok)throw Error(value.error)
+ return value
+}
+function gate(title,body){
+ if(dlg.open)dlg.close()
+ home.className='gate'
+ home.innerHTML=`<section class="login"><img src="i0.png" alt="Saral PayPack Prime"><h2>${title}</h2>${body}</section>`
+}
+function login(register=false){
+ gate(register?'Create your account':'Sign in to PayPack',`<form id="auth"><label>Username<input name="name" required pattern="[a-zA-Z0-9_.\-]{3,40}" title="3–40 letters, numbers, dots, hyphens or underscores" autocomplete="username"></label><label>Password<input name="password" type="password" minlength="12" maxlength="128" required autocomplete="${register?'new':'current'}-password" placeholder="At least 12 characters"></label><button class="primary">${register?'Create account':'Sign in'}</button></form>
+ <button type="button" id="alternate" class="link">${register?'Already registered? Sign in':'Create an account'}</button>`)
+ $('#alternate').onclick=()=>login(!register)
+ $('#auth').onsubmit=async ev=>{
+ ev.preventDefault();ev.stopPropagation()
+ let form=ev.target
+ form.querySelector('button').disabled=true
+ try{await request(register?'register':'login',Object.fromEntries(new FormData(form)));await boot()}
+ catch(e){notify(e.message);form.querySelector('button').disabled=false}
+ }
+}
+async function boot(id=sessionStorage.payCompany){
+ account=await request('list')
+ if(!account){sessionStorage.removeItem('payCompany');return login()}
+ company=account.companies.find(c=>c.id===id)
+ if(!company){
+ gate('Your companies',`<p>Signed in as ${esc(account.username)}</p>${companies()}${actions(btn('New Company','+ New Company','primary'),btn('Exit','Sign out'))}`)
+ if(!account.companies.length)home.querySelector('.login').insertAdjacentHTML('beforeend','<p>Create your first company or ask its owner to add your username.</p>')
+ return
+ }
+ sessionStorage.payCompany=company.id
+ home.className=''
+ document.title=company.name+' · Saral PayPack Prime'
+ await api()
+}
+function companies(){
+ return '<div class="companies">'+account.companies.map(c=>btn('switch:'+c.id,esc(c.name)+' <small>'+(c.admin?'Owner':'Member')+'</small>','btn')).join('')+'</div>'
+}
+function createCompany(){
+ show('New Company',`<form id="companyForm"><div class="grid"><label>Company name<input name="name" required minlength="2" maxlength="65" placeholder="Registered company name"></label><label>First pay month<input name="month" type="month" required min="2000-01" max="2099-12" value="${new Date().toISOString().slice(0,7)}"></label></div><label><input type="checkbox" name="sample"> Start with 788 fictional employees and December 2026 sample payroll</label><div class="actions"><button class="primary">Create company</button></div></form>`)
+}
+async function manage(op='members',name){
+ let members=await request(op,{name})
+ show('Company access · '+company.name,`<p>Members can view, edit and export all company payroll records. Only the owner can manage access.</p><form class="actions" id="grant"><input name="name" required placeholder="Registered username"><button class="primary">Grant access</button></form>${members.map(x=>actions(esc(x.username),btn('revoke:'+x.username,'Remove access'))).join('')||'<p>No additional members.</p>'}`)
+}
+async function choose(id){sessionStorage.payCompany=id;location.reload()}
+
+
+async function signOut(){await request('logout');sessionStorage.removeItem('payCompany');location.reload()}
+boot().catch(e=>notify(e.message))
+
+
 
 
 

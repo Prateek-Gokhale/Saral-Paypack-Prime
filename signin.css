@@ -1,0 +1,35 @@
+@font-face{font-family:Montserrat;src:url('montserrat.woff2') format('woff2');font-weight:100 900;font-display:swap}
+main.signin{font:400 clamp(12px, .92vw,21px)/1.3 Montserrat,Arial,sans-serif;color:#111e34;background:#fbfbfd;display:grid;grid-template-columns:1fr 1fr;min-height:100dvh}
+.welcome-art{display:flex;flex-direction:column;text-align:center;justify-content:center;align-items:center;position:relative;isolation:isolate;background:linear-gradient(45deg,#bbe4ff,#edf9ff 42%,#fff 82%);overflow:hidden}
+.welcome-art:after,.welcome-art:before{content:"";position:absolute;pointer-events:none;z-index:-1;bottom:-26%;width:155%;height:54%;border-radius:50%;transform:rotate(22deg);background:linear-gradient(90deg,#e9f9ff66,#93d1fc,#e6f7ff)}
+.welcome-art:before{bottom:-13%;background:linear-gradient(100deg,#e9f8ff,#bfe6ff 57%,#fff);opacity:.74}
+.teampic{display:block;width:100%;height:auto;mask-image:linear-gradient(black 93%,transparent);margin-top:-.3em}
+.welcome-art h2,.signbody h2{font-weight:600;color:#259af0;letter-spacing:-.015em;line-height:1.2}
+.welcome-art h2{font-size:2.25em;margin:.23em 0 .46em}.welcome-art p{font-size:1.06em;color:#173450;font-weight:400}
+.welcome-art ul{display:grid;grid-template-columns:repeat(4,1fr);gap:.76em;list-style:none;width:90%;padding:0;margin:1.85em auto 2em}
+.welcome-art li{background:#ffffffeb;display:flex;align-items:center;gap:.68em;border:1px solid #d6eeff;border-radius:1em;min-height:4.16em;padding:0 .52em;font-weight:550;text-align:left;font-size:.98em;line-height:1.22}
+.welcome-art li span{flex:none;width:2.4em;height:2.4em;display:grid;place-items:center;border-radius:50%;background:#e3f3ff;color:#1698fa}
+.welcome-art li:nth-child(4n+2) span,.welcome-art li:nth-child(5) span,.welcome-art li:last-child span{color:#00c586;background:#dff9f0}
+.welcome-art li:nth-child(4) span,.welcome-art li:nth-child(6) span,.welcome-art li:nth-child(10) span{color:#a194ff;background:#f0eeff}
+.signpanel{position:relative;display:flex;align-items:center;justify-content:center;padding:7.5em 0 1.2em}
+.saral{position:absolute;width:16.8%;top:1.9em;right:4.85%}
+.signbody{width:55.4%}.signbody h2{font-size:2.1em}.signbody>p{margin:.45em 0 1.6em;font-weight:470}
+.signbody label{display:block;font-size:1.065em;font-weight:600;margin:1.16em 0 .66em}
+.entry{border:1px solid #dedede;height:3.31em;border-radius:.74em;display:flex;align-items:center;gap:.66em;background:white;padding:0 1em;color:#95a6cb}
+.entry:focus-within{outline:2px solid #259af05c;border-color:#259af0}
+.entry input{border:0;padding:0;min-width:0;width:100%;color:#13294b;outline:none;font:550 1em Montserrat,Arial,sans-serif}
+.entry input::placeholder{color:#ccd7ea}.entry input:read-only{color:#6b7d9d}.entry svg{width:1.18em;height:1.18em}#reveal{padding:.18em}#reveal svg{width:1.27em;height:1.27em}
+.support{display:flex;justify-content:space-between;color:#1296fa;margin:1.04em 0 1.22em;font-weight:520}#forgot{margin-left:auto}
+#hint{margin:-.5em 0 1em;font-size:.9em;color:#395579;line-height:1.5}
+.signbody .primary{display:flex;align-items:center;justify-content:center;height:2.98em;width:100%;font-size:1.19em;font-weight:700;border-radius:.61em;background:#2599ed;color:white}
+.signbody .primary:hover{background:#077dcc}
+.ver{text-align:center;font-size:.89em;color:#657690;padding:1.5em 0 1.7em;border-bottom:1px solid #dfeaf6}
+.appbox{margin-top:1.47em;background:#f1f7fd;border:1px solid #d0e9ff;border-radius:1.15em}
+.appbox a{display:flex;justify-content:center;align-items:center;gap:1.15em;text-decoration:none;color:inherit;padding:1.02em 0}
+.appbox a:hover b{color:#0784db}
+.qr{width:17.7%;border-radius:1em}.appbox span{text-align:center;display:grid;gap:.58em}.appbox b{font-size:1.12em}.appbox small{font-size:.94em;color:#5b708c}.appbox span img{width:4.2em;justify-self:center}
+.miniBrand{display:none}
+@media(min-width:961px) and (min-aspect-ratio: 2/1){main.signin{font-size:min(.92vw,1.8vh)}.teampic{max-width:88vh}.welcome-art ul{max-width:92vh}.signbody{width:54vh}}
+@media(max-width:1300px) and (min-width:961px){.signbody{width:66%}.welcome-art ul{width:96%;gap:.45em}.welcome-art li{font-size:.87em;gap:.45em}.welcome-art li span{width:2em;height:2em}}
+@media(max-width:960px){main.signin{display:block;font-size:clamp(14px,2.1vw,17px)}.welcome-art{display:none}.signpanel{min-height:100dvh;padding:6.1em 0 2em}.signbody{width:min(88%,490px)}.saral{width:7em;right:6%;top:1.45em}.miniBrand{display:block;color:#126399;font-size:1.32em;font-weight:650;margin-bottom:1.5em}.miniBrand small{display:block;font-size:.69em;font-weight:450;margin-top:.3em}.appbox{font-size:.84em}.appbox a{gap:.8em}.signbody h2{font-size:1.9em}.entry input{font-size:16px}.appbox small{font-size:.9em}}
+

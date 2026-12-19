@@ -359,7 +359,7 @@ function openPage(route,replace=false){
  case 'Menu settings':return show(n,'<p>Select shortcuts to display on the home screen.</p><form id="settings"><div class="grid">'+[...quick,...groups.flat()].map(x=>`<span><label><input type="checkbox" name="${x}" ${s.hidden.includes(x)?'':'checked'}> ${x}</label></span>`).join('')+'</div><div class="actions"><button>Save settings</button></div></form>')
  case 'Quick Info':return show('Quick Info',metrics({'Employees':rows.length,'Joined':active.filter(e=>e.join.startsWith(month)).length,'On leave':rows.filter(e=>e.leave||e.unpaid).length,'Net pay ₹':money(sum(rows,'net'))})+actions(btn('Employee updates'),btn('Leave Summary'),btn('Event calendar'),btn('Salary Sheet'),btn('Audit Trail')))
  case 'Short keys info':return show(n,actions(...quick.map((x,i)=>btn(x,keys[i]+' · '+x)))+'<p>Ctrl + K &nbsp; Search &nbsp; · &nbsp; Esc &nbsp; Close window</p>')
- case 'Quick Start':case 'Video tutorials':return show(n,'<h3>Continue where you left off</h3>'+actions(...recent.map(x=>btn(x)))+'<h3>Run your first sample payroll</h3><p>Choose a month, review employee rates, record attendance and adjust earnings and deductions. Review the salary sheet before locking the month.</p>'+actions(...['New Month','Employee','Attendance register','Salary Editor','Salary Sheet','Lock Month','Pay Slip'].map(x=>btn(x)))+'<p>Local walkthrough · Video content was not supplied.</p>')
+ case 'Quick Start':return show(n,'<h3>Continue where you left off</h3>'+actions(...recent.map(x=>btn(x)))+'<h3>Run your first sample payroll</h3><p>Choose a month, review employee rates, record attendance and adjust earnings and deductions. Review the salary sheet before locking the month.</p>'+actions(...['New Month','Employee','Attendance register','Salary Editor','Salary Sheet','Lock Month','Pay Slip'].map(x=>btn(x)))+'<p>Select Video tutorials in the footer to open the YouTube playlist.</p>')
  case 'Search':{
  let names=[...new Set([...Object.values(menus).flat(),...groups.flat(),...toolbar])]
  show(n,'<input id="search" autofocus placeholder="Menu or employee"><div id="matches"></div>')
@@ -385,6 +385,7 @@ async function act(el){
  case 'switch':sessionStorage.activeOrg=id;return location.reload()
  case 'Exit':sessionStorage.removeItem('payDemo');return location.reload()
  case 'Contact Us':case 'Contact us':return location.assign('https://relyonsoft.com/contact/')
+ case 'Video tutorials':return location.assign('https://www.youtube.com/playlist?list=PLcgc8ZE0g6ObVXyqNwCX9G9a9EeIdBL9R')
  case 'ESS':return location.assign('https://www.relyonite.com/')
  case 'menu':{
  let r=el.getBoundingClientRect()

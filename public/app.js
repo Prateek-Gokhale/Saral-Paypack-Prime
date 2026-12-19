@@ -403,13 +403,18 @@ function login(register=false){
 async function boot(id=sessionStorage.payCompany){
  account=await request('list')
  if(!account){sessionStorage.removeItem('payCompany');return login()}
- company=account.companies.find(c=>c.id===id)
+ const key='paypack.lastCompany.'+account.username
+ company=account.companies.find(c=>c.id===id)||
+   account.companies.find(c=>c.id===localStorage.getItem(key))||
+   account.companies[0]
  if(!company){
  gate('Your companies',`<p>Signed in as ${esc(account.username)}</p>${companies()}${actions(btn('New Company','+ New Company','primary'),btn('Exit','Sign out'))}`)
  if(!account.companies.length)home.querySelector('.login').insertAdjacentHTML('beforeend','<p>Create your first company or ask its owner to add your username.</p>')
+ createCompany()
  return
  }
  sessionStorage.payCompany=company.id
+ localStorage.setItem(key,company.id)
  home.className=''
  document.title=company.name+' · Saral PayPack Prime'
  await api()

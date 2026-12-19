@@ -1,5 +1,9 @@
 # Saral PayPack Prime
 
+[**Open the live demo**](https://prateek-gokhale.github.io/Saral-Paypack-Prime/)
+
+The GitHub Pages demo starts with fictional employees. Changes stay in IndexedDB in the current browser profile and are lost if you clear site data. Use sample information only. The demo has no shared backend or user accounts. The Node.js version below uses a separate local SQLite database.
+
 Saral Paypack Prime Payroll Software is a local web prototype for exploring Indian payroll workflows. It includes employee profiles, attendance, salary editing, multilingual payslips, interactive reports and Excel exports. The app uses Node.js, SQLite and browser-native JavaScript.
 
 ![Dashboard showing the December 2026 sample payroll](docs/dashboard.png)
@@ -37,3 +41,5 @@ Chat and attachments stay in the local database. Mail opens a draft in the defau
 
 Use fictional data only. The loopback server assumes a single local ADMIN and has no authentication, role separation, encryption at rest or production audit controls. Do not expose it on a network or use it for live payroll. Production use requires security and privacy review, verified payroll rules, reconciliation, access controls, backup and restore testing, and appropriate rights for the supplied branding.
 
+
+The static demo is published from the gh-pages branch. Run `node build-demo.cjs` from the project root to generate its files in `../work/site`. Publish the generated static assets to that branch after testing.

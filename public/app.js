@@ -398,7 +398,7 @@ function login(register=false){
  ev.preventDefault();ev.stopPropagation()
  const form=ev.target,submit=form.querySelector('[type=submit]')
  submit.disabled=true
- try{await request(register?'register':'login',Object.fromEntries(new FormData(form)));await boot()}
+ try{const session=await request(register?'register':'login',Object.fromEntries(new FormData(form)));await boot(session.companyId)}
  catch(e){hint(e.message);submit.disabled=false}
  }
 }

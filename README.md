@@ -13,8 +13,8 @@ npm start
 
 Open [the local application](http://127.0.0.1:4274). Windows users can also double-click start.cmd. The first launch creates a local D1 database in .wrangler/state. Keep that folder to retain the local data. Run npm test for the calculation suite.
 
-1. Choose **Create an account**, enter a unique username and a password, and sign in.
-2. Choose **New Company**. Enter the company name and starting month. Leave sample data unchecked to start empty. The optional demo creates 788 fictional employees in December 2026.
+1. Choose **Create an account**, enter a unique username and a password, and submit. You are signed in automatically and taken straight to an empty dashboard called **My Company**.
+2. To create another company, choose **File → New Company**. Enter the company name and starting month. Leave sample data unchecked to start empty. The optional demo creates 788 fictional employees in December 2026.
 3. Use **File → New Company** to create more companies. Use **File → Company** to switch. The company owner can choose **Manage access** to add a registered username or remove a member. Verify the username with the intended person first. All members have full payroll read, edit and export permissions.
 4. Saved edits are shared by users of the same server. Refresh to see changes from other users. Conflicting writes require reloading. The Exit command signs out. Sessions expire after eight hours.
 

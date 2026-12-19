@@ -7,6 +7,7 @@ const derive=(password,salt)=>new Promise((resolve,reject)=>pbkdf2(password,salt
 function requireThat(ok,status,message){if(!ok)throw Object.assign(new Error(message),{status})}
 const pack=async state=>new Response(new Blob([JSON.stringify(state)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
 const unpack=async data=>new Response(new Blob([new Uint8Array(data)]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+const emptyCompany=month=>({version:1,month,employees:[],months:{[month]:{rows:{}}},messages:[],holidays:[],hidden:[]})
 export default {async fetch(req,env){
  const url=new URL(req.url)
  const json=(value,status=200,cookie)=>Response.json(value,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(cookie?{'Set-Cookie':cookie}:{})}})
@@ -35,13 +36,22 @@ export default {async fetch(req,env){
  requireThat(limit.attempts<=24,429,'Too many attempts. Try again in ten minutes.')
  let account=await db('SELECT * FROM accounts WHERE username=?',name).first()
  const salt=account?.salt||token(),hash=await derive(pass,salt)
- if(op==='register'){
- const id=crypto.randomUUID()
- const added=await db('INSERT OR IGNORE INTO accounts VALUES(?,?,?,?)',id,name,salt,hash).run()
- requireThat(added.meta.changes,409,'Choose another username.')
- account={id}
- }else requireThat(account&&timingSafeEqual(Buffer.from(hash),Buffer.from(account.verifier)),401,'Incorrect username or password.')
  const t=token()
+ if(op==='register'){
+ const id=crypto.randomUUID(),companyId=crypto.randomUUID()
+ const state=emptyCompany(new Date(now+19800000).toISOString().slice(0,7)) // Indian pay month
+ state.audit=[{stamp:new Date(now).toISOString(),action:name+' created company'}]
+ const [added]=await env.DB.batch([
+ db('INSERT OR IGNORE INTO accounts VALUES(?,?,?,?)',id,name,salt,hash),
+ db('INSERT INTO companies SELECT ?,id,?,1,? FROM accounts WHERE id=? AND username=?',companyId,'My Company',await pack(state),id,name),
+ db('INSERT INTO sessions SELECT ?,id,? FROM accounts WHERE id=? AND username=?',digest(t),now+28800000,id,name),
+ db('DELETE FROM sessions WHERE expires<? OR (token=? AND EXISTS(SELECT 1 FROM accounts WHERE id=?))',now,sid,id),
+ db('DELETE FROM throttle WHERE until_time<?',now)
+ ])
+ requireThat(added.meta.changes,409,'Choose another username.')
+ return json({companyId},200,cookie(t))
+ }
+ requireThat(account&&timingSafeEqual(Buffer.from(hash),Buffer.from(account.verifier)),401,'Incorrect username or password.')
  await env.DB.batch([db('DELETE FROM sessions WHERE expires<? OR token=?',now,sid),db('DELETE FROM throttle WHERE until_time<?',now),db('INSERT INTO sessions VALUES(?,?,?)',digest(t),account.id,now+28800000)])
  return json({},200,cookie(t))
  }
@@ -56,7 +66,7 @@ export default {async fetch(req,env){
  if(op==='create'){
  const name=String(body.name||'').trim(),month=body.month
  requireThat(name.length>=2&&name.length<=65&&/^20\d\d-(0[1-9]|1[0-2])$/.test(month),400,'Enter a company name and a starting month.')
- const state=body.sample===true?seed():{version:1,month,employees:[],months:{[month]:{rows:{}}},messages:[],holidays:[],hidden:[]}
+ const state=body.sample===true?seed():emptyCompany(month)
  state.audit=[{stamp:new Date().toISOString(),action:user.username+' created company'}]
  const id=crypto.randomUUID()
  await db('INSERT INTO companies VALUES(?,?,?,1,?)',id,uid,name,await pack(state)).run()
